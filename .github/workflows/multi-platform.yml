@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Descomprimir
-        run: unzip -o IA-Decorador.zip -x '.github/*'
+        run: unzip -o IA-Decorador.zip -x '.github/*' && sed -i 's/std::chrono::seconds(180)/asp::Duration::fromSecs(180)/' src/main.cpp
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
         with:
